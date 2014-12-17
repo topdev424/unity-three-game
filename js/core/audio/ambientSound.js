@@ -1,12 +1,22 @@
-Class("ambientSound", {
+Class("AmbientSound", {
 	
-	ambientSound : function(name, options) {
+	AmbientSound : function(name, options) {
 		Beat.call(this, name);
 		//use options to choose whether have a loop or not.
 		this.sound.source.loop = options.loop || false;
+		
+		//creating panner, we need to update on object movements.
+		this.sound.panner = AudioEngine.context.createPanner();
+		//disconnecting from main volume, then connecting to panner and main volume again
+		this.sound.volume.disconnect();
+		this.sound.volume.connect(this.sound.panner);
+		this.sound.panner.connect(AudioEngine.volume);
 
 		//storing mesh
 		this.mesh = options.mesh;
+
+		//adding this sound to AudioEngine
+		AudioEngine.add(this);
 	},
 
 	update : function(dt) {
