@@ -12,17 +12,17 @@
                     %span.caret
                 %ul.dropdown-menu{:role=>"menu", "aria-labelledby"=>"changeMaterial"}
                     %li{:role=>"presentation"}
-                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"#"}
-                            Action
+                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"javascript:app.interface.rightSidebar.meshListener.changeMaterial('MeshPhongMaterial');"}
+                            MeshPhongMaterial
                     %li{:role=>"presentation"}
-                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"#"}
-                            Another action
+                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"javascript:app.interface.rightSidebar.meshListener.changeMaterial('MeshDepthMaterial');"}
+                            MeshDepthMaterial
                     %li{:role=>"presentation"}
-                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"#"}
-                            Something else here
+                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"javascript:app.interface.rightSidebar.meshListener.changeMaterial('MeshLambertMaterial');"}
+                            MeshLambertMaterial
                     %li{:role=>"presentation"}
-                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"#"}
-                            Separated link
+                        %a{:role=>"menuitem", :tabindex=>"-1", :href=>"javascript:app.interface.rightSidebar.meshListener.changeMaterial('MeshNormalMaterial');"}
+                            MeshNormalMaterial
         .row.panel-content{:style=>"padding-left:0;"}
             .col-md-4.panel-content-title
                 Visible
