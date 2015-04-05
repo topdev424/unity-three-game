@@ -7,17 +7,17 @@
             type: Ambient Light
         .row.panel-content{:style=>"padding-left:0;"}
             .col-md-4.panel-content-title
-                Cast Shadow
+                Cast
             .col-md-8
                 %label.topcoat-switch
-                    %input.topcoat-switch__input{:type=>"checkbox", "data-flag"=>"lightCastShadow", "checked"=>"true"}
+                    %input#castShadow.topcoat-switch__input{:type=>"checkbox", "data-flag"=>"lightCastShadow"}
                     .topcoat-switch__toggle
         .row.panel-content{:style=>"padding-left:0;"}
             .col-md-4.panel-content-title
-                Receive Shadow
+                Receive
             .col-md-8
                 %label.topcoat-switch
-                    %input.topcoat-switch__input{:type=>"checkbox", "data-flag"=>"lightReceiveShadow", "checked"=>"true"}
+                    %input#receiveShadow.topcoat-switch__input{:type=>"checkbox", "data-flag"=>"lightReceiveShadow"}
                     .topcoat-switch__toggle
         .row.panel-content{:style=>"padding-left:0;"}
             .col-md-4.panel-content-title
