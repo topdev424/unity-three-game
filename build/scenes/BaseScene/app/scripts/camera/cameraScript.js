@@ -1,4 +1,4 @@
-Game.script("cameraScript", {
+M.game.script("cameraScript", {
 
 	start : function() {
 

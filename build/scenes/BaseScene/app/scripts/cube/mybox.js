@@ -1,4 +1,4 @@
-Game.script("mybox",  {
+M.game.script("mybox",  {
 	start : function() {
 		this.lol = "LOL";
 	},
