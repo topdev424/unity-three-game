@@ -3,14 +3,12 @@ const MODE = process.env.MODE;
 
 const config = {
     entry: {
-        //'mage.lib': './src/index.lib.js',
         'mage': './src/index.js'
-        //'mage.core': './src/index.core.js';
     },
     output: {
         library: 'M',
         libraryTarget: 'umd',
-        path: path.resolve(__dirname, 'build', 'lib'),
+        path: path.resolve(__dirname, 'dist'),
         filename: '[name].js',
         umdNamedDefine: true
     },
