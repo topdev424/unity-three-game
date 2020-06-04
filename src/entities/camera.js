@@ -1,7 +1,7 @@
-import Entity from './entity';
+import { BaseEntity } from './index';
 import { PerspectiveCamera } from 'three';
 
-export default class Camera extends Entity {
+export default class Camera extends BaseEntity {
 
 	constructor(options) {
 		const name = options.name || 'camera';
