@@ -1,48 +1,43 @@
-import {
-    Vector3,
-    Color,
-    Clock
-} from 'three';
+import { Vector3, Color } from 'three';
+import { Randomizers, Emitter } from 'mage-engine.particles';
 
-export default class Rain {
+import ParticleEmitter from './ParticleEmitter';
 
-    constructor(options) {
-        this.particleGroup = new SPE.Group({
-            texture: {
-                value: options.texture
+export default class Rain extends ParticleEmitter {
+
+    constructor({ container, autostart, particles, system }) {
+        const options = {
+            container,
+            autostart,
+            particles: {
+                globalSize: 0.4,
+                ttl: 5,
+                velocity: new Vector3(0, -2, 0),
+                velocityBonus: new Vector3(0, -60, 0),
+                gravity: -10,
+                startAlpha: 1,
+                endAlpha: 0,
+                startColor: new Color(1, 1, 1),
+                endColor: new Color(0, 0, 0),
+                startAlphaChangeAt: 0,
+                blending: "additive",
+                onSpawn: (particle) => {
+                    particle.position.x = Math.random() * 100;
+                    particle.position.z = Math.random() * 100;
+                },
+                ...particles
+            },
+            system: {
+                particlesCount: 2000,
+                emitters: new Emitter({
+                    onInterval: new Randomizers.MinMaxRandomizer(0, 5),
+                    interval: new Randomizers.MinMaxRandomizer(0, 0.25),
+                }),
+                speed: 1.5,
+                ...system
             }
-        });
+        };
 
-        this.emitter = new SPE.Emitter({
-            maxAge: {
-                value: options.maxAge || 2
-            },
-            position: {
-                value: options.positionValue || new Vector3(0, 0, -50),
-                spread: options.positionSpread || new Vector3( 0, 0, 0 )
-            },
-            acceleration: {
-                value: options.accelerationValue || new Vector3(0, -10, 0),
-                spread: options.accelerationSpread || new Vector3( 10, 0, 10 )
-            },
-            velocity: {
-                value: options.velocityValue || new Vector3(0, 25, 0),
-                spread: options.velocitySpread || new Vector3(10, 7.5, 10)
-            },
-            color: {
-                value: options.colorValue || [ new Color('white'), new Color('red') ]
-            },
-            size: {
-                value: options.sizeValue || 10
-            },
-            particleCount: options.particleCount || 2000
-        });
-
-        this.particleGroup.addEmitter(this.emitter);
-        this.particleGroup.clock = new Clock();
-    }
-
-    render() {
-        this.particleGroup.tick(this.particleGroup.clock.getDelta());
+        super(options);
     }
 }
