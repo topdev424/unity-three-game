@@ -18,7 +18,7 @@ class SimpleScript extends BaseScript {
 
 const { Vector3 } = THREE;
 
-const getRate = () => new Proton.Rate(new Proton.Span(10, 15), new Proton.Span(.05, .1));
+const getRate = () => new Proton.Rate(new Proton.Span(1, 2), new Proton.Span(.05, .1));
 
 const getInitializers = (direction, strength, size) => ([
     new Proton.Mass(1),
@@ -30,7 +30,7 @@ const getInitializers = (direction, strength, size) => ([
 
 const getBehaviours = (direction, strength) => ([
     new Proton.Scale(new Proton.Span(2, 2.5), 0),
-    new Proton.G(strength / 100),
+    // new Proton.G(strength / 100),
     new Proton.Color('#3c6382', ['#82ccdd', '#60a3bc'], Infinity, Proton.easeOutSine),
     new Proton.RandomDrift(direction.x / 100, direction.y / 100, direction.z / 100, 2.5)
 ]);
@@ -72,21 +72,21 @@ export default class Intro extends Level {
         console.log('starting fire');
         const fire = Particles.addParticleEmitter(new CustomParticleEmitter({
             texture: 'fire',
-            strength: 50,
-            size: 5,
+            strength: 10,
+            size: 10,
             direction: { x: 0, y: 1, z: 0}
         }));
 
         fire.emit(Infinity);
         
-        const cube = new Cube(30, 0xff0000);
-        cube.setPosition({ z: -20 });
+        // const cube = new Cube(30, 0xff0000);
+        // cube.setPosition({ z: -20 });
         
-        cube.add(fire);
-        cube.addScript(Scripts.get('simple'));
+        // cube.add(fire);
+        // cube.addScript(Scripts.get('simple'));
         fire.setPosition({ y: 1 });
 
-        window.cube = cube;
+        // window.cube = cube;
     }
 
     onKeyDown({ event }) {
@@ -113,7 +113,7 @@ export default class Intro extends Level {
 const assets = {
     textures: {
         'dot': 'dot.png',
-        'fire': 'fire.png'
+        'fire': 'green_energy.png'
     }
 };
 
