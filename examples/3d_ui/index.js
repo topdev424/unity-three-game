@@ -61,8 +61,7 @@ export default class Intro extends Level {
         const cube = new Cube(1, 0xff0000);
 
         const label = new Label({ Component: UI, width: 3, height: 1 });
-        const globalLabel = new Label({ Component: UI });
-        cube.add(label, cube.getBody(), { waitForBody: 200 })
+        cube.add(label, cube.getBody(), { waitForBody: 500, waitForBodyMaxRetries: 5 })
             .then(label => label.setPosition({ y: 1 }));
 
         cube.goTo({ x: 10, y: 0, z: 10 }, 10000);
